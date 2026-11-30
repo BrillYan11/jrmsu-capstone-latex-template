@@ -106,10 +106,11 @@
 \setlength{\cftafterloftitleskip}{10pt}
 \setlength{\cftbeforelottitleskip}{-16pt}
 \setlength{\cftafterlottitleskip}{10pt}
-\renewcommand{\cftloftitlefont}{\hfill\bfseries\normalsize}
-\renewcommand{\cftafterloftitle}{\hfill\par\vspace{12pt}\noindent\textbf{Figures}\hfill\textbf{Page}}
-\renewcommand{\cftlottitlefont}{\hfill\bfseries\normalsize}
-\renewcommand{\cftafterlottitle}{\hfill\par\vspace{12pt}\noindent\textbf{Tables}\hfill\textbf{Page}}
+% List titles centred; the "Figures/Page" and "Tables/Page" column heads stay spread across the line
+\renewcommand{\cftloftitlefont}{\centering\bfseries\normalsize}
+\renewcommand{\cftafterloftitle}{\par\vspace{12pt}\noindent\textbf{Figures}\hfill\textbf{Page}}
+\renewcommand{\cftlottitlefont}{\centering\bfseries\normalsize}
+\renewcommand{\cftafterlottitle}{\par\vspace{12pt}\noindent\textbf{Tables}\hfill\textbf{Page}}
 \renewcommand{\cftfigpresnum}{}
 \setlength{\cftfigindent}{0pt}
 \setlength{\cftfignumwidth}{1.05in}
