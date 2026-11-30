@@ -160,16 +160,24 @@
 \newcommand{\sigblock}[2]{\par\vspace{14pt}\noindent\hspace*{3in}\begin{minipage}[t]{\dimexpr\textwidth-3in\relax}
   \centering\underline{#1}\\ #2\end{minipage}\par}
 
-% University letterhead used on the Certification and Approval pages
+% University letterhead used on the Certification and Approval pages:
+% JRSU seal at left, typed institutional text in the middle, CCS shield at right.
+\definecolor{JRSUblue}{HTML}{003366}
+\definecolor{JRSUred}{HTML}{C00000}
 \newcommand{\letterhead}[2]{%
-  \noindent\begin{minipage}{\textwidth}\centering
-  \begin{minipage}[c]{1.05in}\includegraphics[height=0.875in]{images/#1}\end{minipage}\hfill
-  \begin{minipage}[c]{3.4in}\centering
-    Republic of the Philippines\\
-    {\bfseries JOSE RIZAL MEMORIAL STATE UNIVERSITY}\\
-    The Premier University in Zamboanga del Norte\\
-    Main Campus, Dapitan City\end{minipage}\hfill
-  \begin{minipage}[c]{1.05in}\raggedleft\includegraphics[height=0.875in]{images/#2}\end{minipage}
+  \noindent\begin{minipage}{\textwidth}
+    \begin{minipage}[c]{0.95in}\centering
+      \includegraphics[width=0.9in]{images/#1}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{3.9in}\centering
+      Republic of the Philippines\\
+      {\color{JRSUblue}\bfseries JOSE RIZAL MEMORIAL STATE UNIVERSITY}\\
+      {\itshape\color{JRSUred}The Premier University in Zamboanga del Norte}\\
+      Main Campus, Dapitan
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.95in}\centering
+      \includegraphics[width=0.9in]{images/#2}
+    \end{minipage}
   \end{minipage}\par\vspace{18pt}}
 
 \usepackage[hidelinks,pdftitle={Capstone 1 Manuscript}]{hyperref}
