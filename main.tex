@@ -107,10 +107,13 @@
 \setlength{\cftbeforelottitleskip}{-16pt}
 \setlength{\cftafterlottitleskip}{10pt}
 % List titles centred; the "Figures/Page" and "Tables/Page" column heads stay spread across the line
-\renewcommand{\cftloftitlefont}{\centering\bfseries\normalsize}
-\renewcommand{\cftafterloftitle}{\par\vspace{12pt}\noindent\textbf{Figures}\hfill\textbf{Page}}
-\renewcommand{\cftlottitlefont}{\centering\bfseries\normalsize}
-\renewcommand{\cftafterlottitle}{\par\vspace{12pt}\noindent\textbf{Tables}\hfill\textbf{Page}}
+% tocloft isolates the title font in its own group, so \centering there is
+% discarded before the paragraph ends. Glue survives the group boundary:
+% \hfill on both sides plus a zero \parfillskip centres the title for real.
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\normalsize}
+\renewcommand{\cftafterloftitle}{\hfill\parfillskip=0pt\par\vspace{12pt}\noindent\textbf{Figures}\hfill\textbf{Page}}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\normalsize}
+\renewcommand{\cftafterlottitle}{\hfill\parfillskip=0pt\par\vspace{12pt}\noindent\textbf{Tables}\hfill\textbf{Page}}
 \renewcommand{\cftfigpresnum}{}
 \setlength{\cftfigindent}{0pt}
 \setlength{\cftfignumwidth}{1.05in}
