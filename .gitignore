@@ -19,3 +19,4 @@ graphify-out/
 
 # Local troubleshooting folder (do not commit/push)
 fix/
+AGENTS.md
