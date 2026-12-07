@@ -29,6 +29,9 @@ if %ERRORLEVEL% neq 0 (
 )
 xelatex --version 2>&1 | findstr /i "MiKTeX" >nul && set "EXTRA_ARGS=-enable-installer"
 
+REM Clean stale/truncated aux files from interrupted runs before Pass 1.
+del /f /q main.aux main.out main.toc main.lof main.lot "main.synctex(busy)" >nul 2>&1
+
 echo [Pass 1/2] Running XeLaTeX...
 xelatex -interaction=nonstopmode %EXTRA_ARGS% main.tex
 if %ERRORLEVEL% neq 0 (

@@ -16,3 +16,6 @@
 # Graphify & Obsidian
 graphify-out/
 .obsidian/
+
+# Local troubleshooting folder (do not commit/push)
+fix/

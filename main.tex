@@ -172,8 +172,8 @@
 % continues on the following pages and repeats its header.
 \let\origTable\table
 \let\origEndTable\endtable
-\renewenvironment{table}[1][ht]{%
-  \origTable[ht]%
+\renewenvironment{table}[1][H]{%
+  \origTable[#1]%
   \setstretch{1}\renewcommand{\arraystretch}{1.0}%
 }{%
   \origEndTable%

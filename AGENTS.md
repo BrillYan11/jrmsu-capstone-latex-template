@@ -30,3 +30,8 @@ Take the first option that fully works:
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
 
 (Yes, this file also applies to agents working on the ponytail repo itself. Especially to them.)
+
+## Project Layout (`proj` vs `proj/fix`)
+
+- `proj/` is the clean, fixed LaTeX template. Keep only verified LaTeX/build fixes here—never overwrite it with draft manuscript content from `proj/fix/`.
+- `proj/fix/` is a scratch/working copy for troubleshooting specific manuscript LaTeX problems; issues in `proj/fix/` must not be propagated back into `proj/`.

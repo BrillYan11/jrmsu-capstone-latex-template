@@ -23,6 +23,7 @@
   ],
   "latex-workshop.latex.recipe.default": "xelatex 2x",
   "latex-workshop.latex.clean.method": "glob",
+  "latex-workshop.latex.autoClean.run": "onFailed",
   "latex-workshop.view.pdf.viewer": "tab"
 }
 

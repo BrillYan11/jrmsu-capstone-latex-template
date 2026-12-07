@@ -39,6 +39,15 @@ function Show-LogErrors([string]$pass) {
     }
 }
 
+# Clean stale/truncated aux files from interrupted runs (e.g. Google Drive sync) before Pass 1.
+foreach ($ext in @("aux", "out", "toc", "lof", "lot", "synctex(busy)")) {
+    $target = Join-Path $PSScriptRoot "main.$ext"
+    if (Test-Path -LiteralPath $target) {
+        Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $target) { Start-Sleep -Milliseconds 300; Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue }
+    }
+}
+
 Write-Host "`n[Pass 1/2] Running XeLaTeX..." -ForegroundColor Yellow
 & xelatex -interaction=nonstopmode @extraArgs main.tex
 if ($LASTEXITCODE -ne 0) { Show-LogErrors "Pass 1" }
